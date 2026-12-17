@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import Mast from './components/Mast.jsx';
 import Hero from './components/Hero.jsx';
 import Strip from './components/Strip.jsx';
-import Counter from './components/Counter.jsx';
+import Flavours from './components/Flavours.jsx';
+import Loader from './components/Loader.jsx';
 import Box from './components/Box.jsx';
 import Compare from './components/Compare.jsx';
 import { GiftBoxProvider } from './components/GiftBox.jsx';
@@ -33,7 +34,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Strip />
-        <Counter />
+        <Flavours />
         <Compare />
         <Box />
         <Menu />
@@ -43,6 +44,7 @@ export default function App() {
       </main>
       <Footer />
       <OrderBar />
+      <Loader />
       </GiftBoxProvider>
     </OrderProvider>
   );

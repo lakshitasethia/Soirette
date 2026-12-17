@@ -48,3 +48,8 @@ export function glideTo(hash) {
   else { target.scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto' }); land(); }
   return true;
 }
+
+// the hero waits for the opening lid (the preloader) before it plays its arrival
+let goIntro;
+export const intro = new Promise((r) => { goIntro = r; });
+export const introGo = () => goIntro();

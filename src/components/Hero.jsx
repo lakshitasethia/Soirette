@@ -4,7 +4,7 @@ import Glide from './Glide.jsx';
 import Photo from './Photo.jsx';
 import { useGiftBox, warm } from './GiftBox.jsx';
 import { counter, rupees } from '../data/menu.js';
-import { gsap, useGSAP, SplitText, MQ, mastH } from '../lib/motion.js';
+import { gsap, useGSAP, SplitText, MQ, mastH, intro, finePointer } from '../lib/motion.js';
 import { useOrder } from '../lib/order.jsx';
 
 // The hero is an assorted box seen from above. The lid lifts off as the page
@@ -23,7 +23,7 @@ export default function Hero() {
       const split = SplitText.create(q('h1'), { type: 'lines', mask: 'lines' });
 
       // arrival: the words rise, the box settles, the lid comes off and rests behind it
-      gsap.timeline({ defaults: { ease: 'power4.out' } })
+      const arrive = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
         .from(split.lines, { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0.15)
         .from([q('.lead'), q('.hero__actions'), q('.hero__facts')], { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.5)
         .from(q('.abox'), { y: 80, rotate: -12, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0.1)
@@ -31,6 +31,24 @@ export default function Hero() {
         .to(q('.abox__lid'), { xPercent: 26, yPercent: -24, rotate: 7, duration: 1.1, ease: 'power3.inOut' }, 1.2)
         .set(q('.abox__lid'), { zIndex: 0 }, 1.65)
         .from(q('.abox__cell'), { scale: 0.7, opacity: 0, duration: 0.8, stagger: { each: 0.06, from: 'random' }, ease: 'back.out(1.4)' }, 1.45);
+      intro.then(() => arrive.play());
+      let offTilt = () => {};
+
+      if (desk && finePointer()) {
+        // the box tilts toward the pointer; the bakes sit higher than the tray, so they shift more
+        const tray = q('.abox__tray')[0], lid = q('.abox__lid')[0];
+        gsap.set([tray, lid], { transformPerspective: 1100 });
+        const tx = gsap.quickTo(tray, 'rotationY', { duration: 0.9, ease: 'power3' }), ty = gsap.quickTo(tray, 'rotationX', { duration: 0.9, ease: 'power3' });
+        const lx = gsap.quickTo(lid, 'rotationY', { duration: 1.2, ease: 'power3' }), ly = gsap.quickTo(lid, 'rotationX', { duration: 1.2, ease: 'power3' });
+        const move = (e) => {
+          const r = root.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+          tx(nx * 16); ty(-ny * 12); lx(nx * 7); ly(-ny * 5);
+        };
+        const out = () => { tx(0); ty(0); lx(0); ly(0); };
+        root.addEventListener('pointermove', move);
+        root.addEventListener('pointerleave', out);
+        offTilt = () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', out); };
+      }
 
       if (desk) {
         // scrolling: the lid goes back on, the closed box flies up to the masthead's box bar
@@ -54,7 +72,7 @@ export default function Hero() {
           .to(q('.abox'), { opacity: 0, ease: 'none', duration: 0.12 }, 0.88)
           .fromTo('.boxbar__slots', { scale: 1 }, { scale: 1.25, ease: 'power2.out', duration: 0.06, yoyo: true, repeat: 1 }, 0.88);
       }
-      return () => split.revert();
+      return () => { offTilt(); split.revert(); };
     });
   }, { scope: ref });
 

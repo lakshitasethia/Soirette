@@ -1,8 +1,7 @@
 /* Hallmark · shape: Photographic (kept order, new composition) · genre: editorial · theme: Loom (deal 3/3, seed immersive-one-page-french-patisserie-36d8·ad6d8ea2·2026-12-17·r0) · redesign: full, ported to React
- * hero: an assorted box seen from above, its lid lifts off on arrival and goes back on as the page scrolls, the closed box flies to the masthead · nav: masthead · footer: mast · imagery: photographs, library 8 kept, the box drawn on Hairline · signature: every bake opens a patisserie box across the page, its lid swings back on the hinge; what you add flies up as its own silhouette into the box bar in the masthead · loom: ecru and indigo, set in Bodoni Moda over Switzer by request
+ * hero: an assorted box seen from above, its lid lifts off on arrival and goes back on as the page scrolls, the closed box flies to the masthead · nav: masthead · footer: mast · imagery: photographs, library 8 kept, the box drawn on Hairline · signature: a box all the way down: the hero's assorted box, a 3D patisserie box that fills as you order, every bake opening a box across the page; what you add flies up as its own silhouette into the masthead's box bar. The counter gives each bake a screen in its own colour. WARN F4: the paper button is the primary inverted for the indigo band, not a second recipe · loom: ecru and indigo, set in Bodoni Moda over Switzer by request
  * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V4 · weakest: S, still library photographs and no Soirette pictures; the open and close of each bake, the menu's trailing photographs and the box drawing carry the page until the café's own photographs arrive */
-/* Hallmark · waive 39b · button.bake__open is the photograph's hit area, its visible control is the Open chip at 44px · the whole picture opens the bake, the chip names it */
 /* Hallmark · waive 59 · the 25px gap is the strip of bake names under the hero, a band joined to it, not a section · the strip belongs to the hero */
 /* Hallmark · waive 78 · h2 at 41px and the hero head at 64px · the owner measured these sizes on their own laptop and asked for them */
 /* Hallmark · reworded "French pastry on Tilak Road." to "French pastry on Tilak Road" · unslop copy pass, headlines end without a period */
@@ -15,7 +14,7 @@
   --text-md: 1.0625rem;
   --text-display: clamp(2.75rem, 3.2vw + 1rem, 4.125rem);
   --text-section: clamp(2rem, 1.6vw + 1rem, 2.6rem);
-  --text-giant: clamp(3rem, 24vw, 26rem);
+  --text-giant: clamp(3rem, 19.5vw, 21rem);
   --text-strip: clamp(2.5rem, 4.5vw, 4.5rem);
   --mast-h: 4.5rem;
   --bar-h: 4.75rem;
@@ -24,11 +23,6 @@
   --color-on-band-muted: color-mix(in oklab, var(--color-band-ink) 74%, var(--color-band));
   --color-flair: var(--color-ink);
   --color-band: oklch(34% 0.115 267); --color-band-ink: oklch(95.5% 0.014 85);
-  --hairline-plate: var(--color-paper);
-  --hairline-hi: var(--color-accent-2);
-  --hairline-edge: color-mix(in oklab, var(--color-muted) 80%, var(--color-paper));
-  --hairline-mid: color-mix(in oklab, var(--color-muted) 45%, var(--color-paper));
-  --hairline-lo: var(--color-rule);
 }
 
 :root[data-theme="dark"] {
@@ -102,40 +96,8 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 .marquee__pause:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- the counter ---------- */
-.counter { padding-block: var(--section-gap-s) var(--space-3xl); }
-.counter__pin { display: flex; flex-direction: column; gap: var(--space-2xl); }
 .split-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--gap-columns); }
 .split-head .lead { color: var(--color-muted); justify-self: end; }
-.rail {
-  display: flex; gap: var(--gap-columns); margin: 0; padding: 0 var(--gutter) var(--space-md); list-style: none;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin;
-}
-.rail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.is-railed .counter__pin { min-height: calc(100svh - var(--mast-h) - 24px); justify-content: center; }
-.is-railed .rail { overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
-.is-railed .counter__pin { gap: var(--space-xl); padding-bottom: var(--bar-h); }
-.is-railed .bake { flex-basis: min(27vw, calc((100svh - 25rem) * 0.8)); }
-
-.bake { position: relative; flex: 0 0 clamp(17rem, 27vw, 26rem); scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--space-md); }
-.bake__photo > img { outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; transform: scale(1.001); transition: transform 900ms var(--ease-out); }
-.bake:hover .bake__photo > img, .bake:has(.bake__open:focus-visible) .bake__photo > img { transform: scale(1.06); }
-.bake__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name step" "desc step"; align-items: center; gap: var(--space-2xs) var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
-.bake__foot h3 { grid-area: name; font-family: var(--font-body); font-weight: 500; font-size: var(--text-title); }
-.bake__foot .small { grid-area: desc; }
-.bake__foot .stepper { grid-area: step; }
-.bake__open {
-  position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 5; z-index: var(--z-raised);
-  border: 0; padding: 0; background: transparent; cursor: pointer;
-}
-.bake__open::after {
-  content: "Open"; position: absolute; left: var(--space-md); bottom: var(--space-md);
-  padding: var(--space-xs) var(--space-sm); background: var(--color-paper); color: var(--color-ink);
-  font: 500 var(--text-sm)/1 var(--font-body); opacity: 0; transform: translateY(6px);
-  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-}
-.bake__open:hover::after, .bake__open:focus-visible::after { opacity: 1; transform: none; }
-.bake__open:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
-
 .stepper { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .stepper button {
   inline-size: 44px; block-size: 44px; border: var(--rule-hair) solid var(--color-ink); border-radius: 0;
@@ -151,7 +113,6 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 /* ---------- your box ---------- */
 .box { padding-block: var(--section-gap-s); }
 .box__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--gap-columns); }
-.box__stage { width: 100%; max-width: 46rem; }
 .box__count { font: 400 var(--text-section)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
 .box__help { color: var(--color-muted); }
 
@@ -206,7 +167,7 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 .facts a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- footer ---------- */
-.foot { padding-block: var(--space-3xl) calc(var(--bar-h) + var(--space-xl)); border-top: var(--rule-ink) solid var(--color-rule-ink); overflow: clip; }
+.foot { position: relative; margin-top: var(--space-4xl); padding-block: var(--space-4xl) calc(var(--bar-h) + var(--space-xl)); overflow-x: clip; }
 .foot__mark { display: block; white-space: nowrap; font: 400 var(--text-giant)/0.86 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; overflow: clip; padding-bottom: 0.06em; }
 .foot__mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .foot__mark .char { display: inline-block; }
@@ -246,8 +207,6 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 }
 
 /* ---------- the counter cards: the frame keeps the space while the photograph flies ---------- */
-.bake__frame { position: relative; aspect-ratio: 4 / 5; }
-.bake__photo { position: absolute; inset: 0; margin: 0; }
 
 /* ---------- your box, as the café will read it ---------- */
 .box__send { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
@@ -350,13 +309,13 @@ h1, h2, h3, .wordmark { font-optical-sizing: auto; }
 .abox__cell { aspect-ratio: 1; background: var(--color-paper); border-radius: 3px; box-shadow: var(--shade-in); }
 .abox__pick { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; }
 .abox__pick:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
-html.js .abox__tag { opacity: 0; transform: translate(-50%, 6px); }
+html.js .abox__tag { opacity: 0; transform: translate(-50%, 6px) translateZ(60px); }
 .abox__tag {
   position: absolute; left: 50%; bottom: 7%; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.6em; width: max-content; max-width: 94%; padding: var(--space-3xs) var(--space-xs); text-align: center;
   background: var(--color-ink); color: var(--color-paper); font-size: var(--text-xs); pointer-events: none;
-  transform: translate(-50%, 0); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  transform: translate(-50%, 0) translateZ(60px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
-html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__tag { opacity: 1; transform: translate(-50%, 0); }
+html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__tag { opacity: 1; transform: translate(-50%, 0) translateZ(60px); }
 .abox__lid { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; overflow: hidden; background: var(--color-box); border-radius: 6px; box-shadow: var(--shade-out); }
 
 /* a paper liner, pleated, with the bake sitting in it */
@@ -367,7 +326,9 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
   transition: transform var(--dur-short) var(--ease-out);
 }
 .liner__treat { position: absolute; inset: 9%; margin: 0; border-radius: 50%; overflow: hidden; }
-.abox__pick:hover .liner, .abox__pick:focus-visible .liner { transform: translateY(-6px) scale(1.06); }
+.abox__tray, .abox__cell, .abox__pick { transform-style: preserve-3d; }
+.abox .liner { transform: translateZ(28px); }
+.abox__pick:hover .liner, .abox__pick:focus-visible .liner { transform: translateZ(46px) scale(1.06); }
 
 /* ribbon and seal, on the hero's lid and the big box's */
 .ribbon { position: absolute; }
@@ -466,3 +427,109 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
 .compare__tag--grey { left: var(--space-md); }
 .compare__tag--colour { right: var(--space-md); }
 @media (max-width: 40rem) { .compare__frame { aspect-ratio: 4 / 5; } }
+
+/* ---------- the counter, one colour to a bake ---------- */
+:root {
+  --tone-dark: oklch(21% 0.012 60); --tone-light: oklch(95.5% 0.014 85);
+  --tone-1: oklch(88% 0.075 88); --tone-2: oklch(31% 0.045 42); --tone-3: oklch(77% 0.085 62);
+  --tone-4: oklch(81% 0.055 295); --tone-5: oklch(34% 0.115 267); --tone-6: oklch(85% 0.06 135);
+  --plate-a: oklch(97% 0.008 85); --plate-b: oklch(91% 0.02 84);
+  --color-kraft: oklch(85% 0.032 80);
+  --color-cocoa: oklch(25% 0.035 45); --color-cocoa-ink: oklch(95.5% 0.014 85);
+}
+.flav { position: relative; }
+.flav__slide {
+  --on: var(--tone-dark);
+  --color-ink: var(--on); --color-paper: var(--tone); --color-muted: color-mix(in oklab, var(--on) 74%, var(--tone));
+  --color-rule: color-mix(in oklab, var(--on) 30%, var(--tone)); --color-focus: var(--on);
+  background: var(--tone); color: var(--color-ink);
+}
+.flav__slide[data-tone="1"] { --tone: var(--tone-1); }
+.flav__slide[data-tone="2"] { --tone: var(--tone-2); --on: var(--tone-light); }
+.flav__slide[data-tone="3"] { --tone: var(--tone-3); }
+.flav__slide[data-tone="4"] { --tone: var(--tone-4); }
+.flav__slide[data-tone="5"] { --tone: var(--tone-5); --on: var(--tone-light); }
+.flav__slide[data-tone="6"] { --tone: var(--tone-6); }
+.flav__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: var(--gap-columns); min-height: calc(100svh - var(--mast-h)); padding-block: var(--space-2xl); }
+.flav__count { display: flex; align-items: baseline; gap: var(--space-2xs); font: 400 var(--text-3xl)/1 var(--font-display); }
+.flav__count span + span { font-size: var(--text-lg); color: var(--color-muted); }
+.flav h3 { margin-top: var(--space-lg); font-size: clamp(3rem, 5.2vw, 6rem); line-height: 0.98; max-width: 11ch; overflow-wrap: break-word; min-width: 0; }
+.flav__line { margin-top: var(--space-lg); max-width: 32ch; font-size: var(--text-lead); color: var(--color-muted); }
+.flav__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
+.flav__price { font: 400 var(--text-2xl)/1 var(--font-display); }
+.flav__stage { position: relative; justify-self: center; width: min(100%, calc(100svh - var(--mast-h) - var(--bar-h) - 8rem), 40rem); aspect-ratio: 1; }
+.flav__shadow { position: absolute; left: 14%; right: 14%; bottom: -6%; height: 9%; border-radius: 50%; background: color-mix(in oklab, var(--shadow-tone) 32%, transparent); filter: blur(16px); }
+.flav__plate {
+  position: absolute; inset: 0; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: repeating-conic-gradient(from 0deg, var(--plate-a) 0deg 4deg, var(--plate-b) 4deg 8deg);
+  box-shadow: 0 50px 70px -40px color-mix(in oklab, var(--shadow-tone) 60%, transparent);
+}
+.flav__photo { position: absolute; inset: 7%; margin: 0; border-radius: 50%; overflow: hidden; }
+.flav__photo > img { transition: transform var(--dur-medium, 0.5s) var(--ease-out); }
+.flav__plate:hover .flav__photo > img { transform: scale(1.05); }
+.flav__plate:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 8px; }
+.flav.is-pinned { height: calc(100svh - var(--mast-h)); overflow: hidden; }
+.flav.is-pinned .flav__slide { position: absolute; inset: 0; }
+.flav.is-pinned .flav__inner { height: 100%; min-height: 0; padding-block: var(--space-xl) calc(var(--bar-h) + var(--space-lg)); }
+@media (max-width: 60rem) {
+  .flav__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--space-3xl); gap: var(--space-xl); }
+  .flav__stage { order: -1; width: min(82vw, 28rem); }
+  .flav h3 { font-size: clamp(2.75rem, 12vw, 4.5rem); }
+}
+
+/* ---------- the opening lid, first visit only ---------- */
+html.is-loading { overflow: hidden; }
+.loader { position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); }
+.loader__lid { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--color-band); color: var(--color-band-ink); backface-visibility: hidden; }
+.loader__seal { width: clamp(10rem, 20vw, 15rem); }
+.loader__foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); }
+.loader__num { font: 400 clamp(4.5rem, 13vw, 11rem)/0.8 var(--font-display); }
+.loader__note { font-size: var(--text-sm); color: var(--color-on-band-muted); }
+
+/* ---------- your box, in 3D, on the indigo ---------- */
+.box.band-ink { padding-block: var(--section-gap-s); overflow: clip; }
+.box__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.box3d { width: 100%; height: clamp(24rem, 74svh, 48rem); }
+.box3d canvas { display: block; width: 100%; height: 100%; }
+.box3d--none { height: 0; }
+.box .box__count { font-size: var(--text-display); line-height: 1; }
+.box .box__help { font-size: var(--text-lead); color: var(--color-on-band-muted); max-width: 32ch; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pick {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: var(--space-sm);
+  width: 100%; min-height: 4.5rem; padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs); text-align: left; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--color-band-ink) 26%, transparent); background: transparent; color: inherit;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.pick .liner { grid-row: 1 / 3; width: 3.25rem; }
+.pick__name { align-self: end; font-size: var(--text-sm); line-height: 1.25; }
+.pick__price { align-self: start; font-size: var(--text-xs); color: var(--color-on-band-muted); }
+.pick:hover { background: color-mix(in oklab, var(--color-band-ink) 9%, transparent); border-color: var(--color-band-ink); }
+.pick:hover .liner { transform: rotate(-8deg) scale(1.06); }
+.pick:active { transform: translateY(1px); }
+.pick:focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 2px; }
+.receipt { width: 100%; padding: var(--space-lg); background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shade-out); }
+.receipt .box__actions { margin-top: var(--space-lg); }
+.receipt :focus-visible { outline-color: var(--color-focus); }
+.receipt .link:hover { box-shadow: inset 0 -2px 0 var(--color-accent); }
+.btn--paper { background: var(--color-band-ink); color: var(--color-band); }
+.btn--paper:hover { background: var(--color-paper-2); }
+.btn--paper .btn__dot { background: var(--plate-b); }
+html.at-box .orderbar.is-up { transform: translateY(105%); }
+@media (max-width: 60rem) {
+  .box__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .box3d { height: min(84vw, 30rem); }
+}
+@media (max-width: 40rem) { .picks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- the footer: cocoa, with the six plates tumbled onto its edge ---------- */
+.foot {
+  --color-ink: var(--color-cocoa-ink); --color-muted: color-mix(in oklab, var(--color-cocoa-ink) 70%, var(--color-cocoa));
+  --color-rule-ink: var(--color-cocoa-ink); --color-focus: var(--color-cocoa-ink);
+  background: var(--color-cocoa); color: var(--color-ink);
+}
+.foot__pile { position: absolute; left: 50%; top: 0; display: flex; justify-content: center; width: min(92%, 56rem); transform: translate(-50%, -58%); pointer-events: none; }
+.foot__plate { flex: 0 1 clamp(4.5rem, 11vw, 9rem); margin-inline: -0.6%; rotate: calc((var(--i) - 2.5) * 6deg); }
+.foot__plate:nth-child(2), .foot__plate:nth-child(5) { translate: 0 -14%; }
+.foot__plate:nth-child(3), .foot__plate:nth-child(4) { translate: 0 -22%; }
+.foot__plate .liner { width: 100%; box-shadow: 0 18px 24px -12px color-mix(in oklab, var(--shadow-tone) 70%, transparent); }
