@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import Glide from './Glide.jsx';
-import { useOrder } from '../lib/order.jsx';
+import BoxBar from './BoxBar.jsx';
 
 export default function Mast() {
-  const { href } = useOrder();
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
 
   useEffect(() => {
@@ -22,7 +21,7 @@ export default function Mast() {
         <Glide className="wordmark" href="#main" aria-label="Soirette, home">Soirette</Glide>
         <ul className="mast__links mast__links--end">
           <li><Glide href="#find">Find us</Glide></li>
-          <li><a href={href} target="_blank" rel="noopener">Order</a></li>
+          <li><BoxBar /></li>
           <li>
             <button className="mode" type="button" onClick={() => setDark((d) => !d)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
               {dark ? 'Light' : 'Dark'}

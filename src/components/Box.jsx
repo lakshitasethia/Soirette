@@ -8,7 +8,7 @@ import { useOrder } from '../lib/order.jsx';
 export default function Box() {
   const { lines, count, total, href, summary, clear } = useOrder();
   return (
-    <section className="box" aria-labelledby="box-head">
+    <section className="box" id="box" aria-labelledby="box-head">
       <div className="container box__grid">
         <div className="box__figure"><BoxFigure count={count} /></div>
         <div className="box__send">

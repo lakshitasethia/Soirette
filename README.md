@@ -4,12 +4,14 @@ The website for Soirette Patisserie, Boulangerie & Cafe, Shop 1, New Happy Homes
 
 A one-page React site:
 
-- **Hero.** The croissant opens from its column to the full screen as you scroll.
-- **The counter.** Six bakes slide past right to left while the section is pinned. Each one opens into a full panel and closes back into its card.
-- **Your box.** A line drawing of patisserie boxes lifts its lids, beside the order as the café will read it.
-- **The whole menu.** All 52 items with prices. The section index follows you as you scroll, and a photograph trails the pointer over each dish.
-- **Ordering and reserving.** The box, with prices and a total, goes to the café as one WhatsApp message. The table form writes the reservation message for you.
-- **Light and dark.** The page has both modes. Every animation turns off for visitors who ask their device for less motion.
+- **Hero.** An assorted box of six real Soirette bakes, seen from above, each in a pleated paper liner. The lid lifts off as the page loads. Scrolling puts it back on and sends the closed box up to the header.
+- **The big box.** Clicking any bake, in the hero or on the counter, opens a patisserie box across the page. It grows from what you clicked, its ribboned lid swings back on the hinge, and closing runs it all in reverse.
+- **The box bar.** The header holds a row of outlined shapes. Adding an item sends a small version of it, cut to its own shape (a crescent croissant, a cheesecake wedge, a tin), flying across the page into the next empty slot.
+- **The counter.** Six bakes slide past right to left while the section is pinned.
+- **The colour comes back at noon.** A slider with the same photograph in black and white and in colour. It ties into the noon opening time.
+- **The whole menu.** All 52 items with prices, a section index that follows you, and a photograph that trails the pointer.
+- **Ordering and reserving.** The box goes to the café as one itemised WhatsApp message with a total. The table form writes the reservation message for you.
+- **Type and modes.** Bodoni Moda over Switzer, in ecru and indigo, with light and dark modes. Every animation turns off for visitors who ask their device for less motion.
 
 ## Run it
 
@@ -28,6 +30,8 @@ npm run build    # static site in dist/, ready for any host
 | WhatsApp number, map links | `src/lib/site.js` |
 | Box state and the WhatsApp message | `src/lib/order.jsx` |
 | GSAP, ScrollTrigger, Flip, SplitText, Lenis | `src/lib/motion.js` |
+| The big box (open and close) | `src/components/GiftBox.jsx` |
+| Box bar and the flights | `src/components/BoxBar.jsx`, `src/lib/shapes.js` |
 | Sections | `src/components/*.jsx` |
 | Styles (Hallmark's Loom theme) | `src/styles/` |
 | Box drawing (Hairline engine, unchanged) | `public/hairline/` |

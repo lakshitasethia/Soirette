@@ -2,10 +2,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import { SplitText } from 'gsap/SplitText';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
 
-gsap.registerPlugin(ScrollTrigger, Flip, SplitText, useGSAP);
+gsap.registerPlugin(ScrollTrigger, Flip, SplitText, MotionPathPlugin, useGSAP);
 
 export { gsap, ScrollTrigger, Flip, SplitText, useGSAP };
 

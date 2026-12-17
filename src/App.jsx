@@ -4,6 +4,8 @@ import Hero from './components/Hero.jsx';
 import Strip from './components/Strip.jsx';
 import Counter from './components/Counter.jsx';
 import Box from './components/Box.jsx';
+import Compare from './components/Compare.jsx';
+import { GiftBoxProvider } from './components/GiftBox.jsx';
 import Menu from './components/Menu.jsx';
 import Rating from './components/Rating.jsx';
 import Reserve from './components/Reserve.jsx';
@@ -25,12 +27,14 @@ export default function App() {
 
   return (
     <OrderProvider>
+      <GiftBoxProvider>
       <a className="skip" href="#main">Skip to content</a>
       <Mast />
       <main id="main">
         <Hero />
         <Strip />
         <Counter />
+        <Compare />
         <Box />
         <Menu />
         <Rating />
@@ -39,6 +43,7 @@ export default function App() {
       </main>
       <Footer />
       <OrderBar />
+      </GiftBoxProvider>
     </OrderProvider>
   );
 }
