@@ -9,7 +9,7 @@ export default function Stepper({ item, compact = false, from }) {
   const name = item.name.toLowerCase();
   const add = (e) => { setOrigin((from && from()) || e.currentTarget); step(item.id, 1); };
   if (compact && !n) {
-    return <button className="add" type="button" onClick={add} aria-label={`Add ${name}`}>Add</button>;
+    return <button className="add" type="button" onClick={add} aria-label={`Add ${name}`}><span aria-hidden="true">+</span></button>;
   }
   return (
     <div className={`stepper${compact ? ' stepper--compact' : ''}`} role="group" aria-label={item.name}>
