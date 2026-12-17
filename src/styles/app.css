@@ -491,22 +491,34 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
   .flav h3 { font-size: clamp(2.75rem, 12vw, 4.5rem); }
 }
 
-/* ---------- the opening lid, first visit only ---------- */
+/* ---------- the opening: six bakes roll past, then fly into the hero's box ---------- */
 html.is-loading { overflow: hidden; }
-.loader { position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); }
-.loader__lid { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--color-band); color: var(--color-band-ink); backface-visibility: hidden; }
-.loader__seal { width: clamp(10rem, 20vw, 15rem); }
-.loader__foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--space-xl); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); }
-.tie { position: absolute; background: var(--color-band-ink); }
-.tie--v { top: 0; bottom: 0; left: 50%; width: 24px; margin-left: calc(var(--space-sm) * -1); transform-origin: 50% 0; transform: scaleY(0); box-shadow: inset 8px 0 0 var(--color-band), inset -8px 0 0 var(--color-band); }
-.tie--h { left: 0; right: 0; top: 50%; height: 24px; margin-top: calc(var(--space-sm) * -1); transform-origin: 100% 50%; transform: scaleX(0); box-shadow: inset 0 8px 0 var(--color-band), inset 0 -8px 0 var(--color-band); }
-.loader__seal { opacity: 0; }
-.loader__foot { overflow: hidden; }
-.odo { display: flex; font: 400 clamp(4.5rem, 13vw, 11rem)/1 var(--font-display); }
+.loader { position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); pointer-events: none; }
+.loader__bg {
+  --on: var(--tone-dark); position: absolute; inset: 0; pointer-events: auto; background: var(--tone-1); color: var(--on);
+  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+}
+.loader__bg[data-tone="2"] { background: var(--tone-2); --on: var(--tone-light); }
+.loader__bg[data-tone="3"] { background: var(--tone-3); }
+.loader__bg[data-tone="4"] { background: var(--tone-4); }
+.loader__bg[data-tone="5"] { background: var(--tone-5); --on: var(--tone-light); }
+.loader__bg[data-tone="6"] { background: var(--tone-6); }
+.loader__top { position: absolute; left: 0; right: 0; top: var(--space-lg); display: flex; justify-content: space-between; align-items: baseline; }
+.loader__mark { font: 400 var(--text-2xl)/1 var(--font-display); }
+.loader__place { font-size: var(--text-sm); }
+.loader__foot { position: absolute; left: 0; right: 0; bottom: var(--space-lg); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); }
+.odo { display: flex; font: 400 clamp(5rem, 17vw, 15rem)/1 var(--font-display); letter-spacing: -0.02em; }
 .odo__win { display: block; height: 1em; overflow: hidden; }
 .odo__col { display: flex; flex-direction: column; }
 .odo__col span { display: block; height: 1em; text-align: center; }
-.loader__note { font-size: var(--text-sm); color: var(--color-on-band-muted); }
+.odo__blank { visibility: hidden; }
+.loader__now { display: grid; justify-items: end; gap: var(--space-2xs); padding-bottom: var(--space-md); text-align: right; }
+.loader__now small { font-size: var(--text-sm); }
+.loader__names { display: grid; overflow: hidden; }
+.loader__name { grid-area: 1 / 1; font: 400 var(--text-2xl)/1.15 var(--font-display); }
+.lplate { position: absolute; left: 50%; top: 46%; width: min(46vmin, 24rem); }
+.lplate .liner { width: 100%; box-shadow: 0 40px 60px -30px color-mix(in oklab, var(--shadow-tone) 60%, transparent); }
+@media (max-width: 40rem) { .loader__name { font-size: var(--text-lg); } .loader__place { display: none; } }
 
 /* ---------- your box, in 3D, on the indigo ---------- */
 .box.band-ink { padding-block: var(--section-gap-s); overflow: clip; }

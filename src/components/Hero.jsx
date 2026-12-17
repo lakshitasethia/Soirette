@@ -35,13 +35,26 @@ export default function Hero() {
 
       // arrival: the closed box slides up onto the table, the lid swings open,
       // the words rise off the inside of the lid, the bakes settle into the liners
-      const arrive = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
-        .from(abox, { y: desk ? '40vh' : 60, rotationX: desk ? TILT + 22 : 0, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0)
-        .from(lid, desk ? { rotationX: 0, duration: 1.5, ease: 'power3.inOut' } : { opacity: 0, duration: 0.8 }, 0.55)
-        .from(split.chars, { yPercent: 115, duration: 0.9, stagger: 0.018 }, desk ? 1.15 : 0.5)
-        .from([q('.lead'), q('.hero__actions')], { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, desk ? 1.45 : 0.8)
-        .fromTo(q('.liner'), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, stagger: { each: 0.07, from: 'random' }, ease: 'back.out(1.7)', clearProps: 'transform,opacity' }, desk ? 1.2 : 0.6);
-      intro.then(() => arrive.play());
+      let live = true;
+      intro.then((mode) => {
+        if (!live) return;
+        if (mode === 'handoff') {
+          // the loader flies the bakes in: hide the liners, swing the lid open, raise the words
+          gsap.set(q('.liner'), { opacity: 0 });
+          const t = gsap.timeline({ defaults: { ease: 'power4.out' } });
+          if (desk) t.fromTo(lid, { rotationX: 0 }, { rotationX: OPEN, duration: 1.25, ease: 'power3.inOut' }, 0.1);
+          t.from(split.chars, { yPercent: 115, duration: 0.9, stagger: 0.018 }, desk ? 0.75 : 0.3)
+            .from([q('.lead'), q('.hero__actions')], { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, desk ? 1.05 : 0.6);
+          return;
+        }
+        // a returning visitor: the closed box slides up, the lid swings open, the bakes settle
+        gsap.timeline({ defaults: { ease: 'power4.out' } })
+          .from(abox, { y: desk ? '40vh' : 60, rotationX: desk ? TILT + 22 : 0, opacity: 0, duration: 1.3, ease: 'expo.out' }, 0)
+          .from(lid, desk ? { rotationX: 0, duration: 1.5, ease: 'power3.inOut' } : { opacity: 0, duration: 0.8 }, 0.55)
+          .from(split.chars, { yPercent: 115, duration: 0.9, stagger: 0.018 }, desk ? 1.15 : 0.5)
+          .from([q('.lead'), q('.hero__actions')], { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, desk ? 1.45 : 0.8)
+          .fromTo(q('.liner'), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, stagger: { each: 0.07, from: 'random' }, ease: 'back.out(1.7)', clearProps: 'transform,opacity' }, desk ? 1.2 : 0.6);
+      });
 
       if (desk) {
         if (finePointer()) {
@@ -78,7 +91,7 @@ export default function Hero() {
           .to(abox, { opacity: 0, ease: 'none', duration: 0.08 }, 0.9)
           .fromTo('.boxbar__slots', { scale: 1 }, { scale: 1.25, ease: 'power2.out', duration: 0.05, yoyo: true, repeat: 1 }, 0.9);
       }
-      return () => { offTilt(); split.revert(); };
+      return () => { live = false; offTilt(); split.revert(); };
     });
   }, { scope: ref });
 
