@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { byId, rupees } from '../data/menu.js';
-import { HELLO, wa } from './site.js';
+import { HELLO, OUTLETS, wa } from './site.js';
 
 const OrderContext = createContext(null);
 const MAX = 24;
@@ -33,7 +33,8 @@ export const timeLabel = (ms) => new Date(ms).toLocaleTimeString('en-IN', { hour
 export const whenLabel = (day, ms) => `${day === 1 ? 'tomorrow' : 'today'}, ${timeLabel(ms)}`;
 
 function orderText(lines, total, you) {
-  const how = you.mode === 'delivery' ? 'delivery' : 'pickup';
+  const shop = OUTLETS.find((o) => o.id === you.outlet) || OUTLETS[0];
+  const how = you.mode === 'delivery' ? `delivery from ${shop.name}` : `pickup at ${shop.name} (${shop.street})`;
   const when = you.slot ? whenLabel(you.day, you.slot) : 'as soon as you can';
   return [
     'Hello Soirette! A new box, please.',
@@ -54,10 +55,10 @@ export function OrderProvider({ children }) {
   // units: one entry per piece, in the order they went in, so the masthead box fills in turn.
   // The box and who it's for are kept on this device, so a refresh never empties it.
   const [units, setUnits] = useState(() => load(KEEP_BOX, []).filter((id) => byId[id]));
-  const [you, setYou] = useState(() => ({ mode: 'pickup', name: '', address: '', note: '', ...load(KEEP_YOU, {}), day: 0, slot: null }));
+  const [you, setYou] = useState(() => ({ mode: 'pickup', outlet: 'ghatkopar', name: '', address: '', note: '', ...load(KEEP_YOU, {}), day: 0, slot: null }));
   const [checkout, setCheckout] = useState(null);
   useEffect(() => save(KEEP_BOX, units), [units]);
-  useEffect(() => { const { mode, name, address, note } = you; save(KEEP_YOU, { mode, name, address, note }); }, [you]);
+  useEffect(() => { const { mode, outlet, name, address, note } = you; save(KEEP_YOU, { mode, outlet, name, address, note }); }, [you]);
 
   const box = useMemo(() => units.reduce((b, id) => ({ ...b, [id]: (b[id] || 0) + 1 }), {}), [units]);
   const step = useCallback((id, by) => setUnits((u) => {

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, SplitText, MQ } from '../lib/motion.js';
-import { MAPS, PHONE, PHONE_SHOWN, WA } from '../lib/site.js';
+import { OUTLETS, PHONE, PHONE_SHOWN, WA } from '../lib/site.js';
 
 export default function Visit() {
   const ref = useRef(null);
@@ -20,12 +20,13 @@ export default function Visit() {
     <section className="visit" id="find" aria-labelledby="find-head" ref={ref}>
       <div className="container visit__grid">
         <div className="visit__text">
-          <h2 id="find-head">Find us near Khau Galli</h2>
-          <a className="link" href={MAPS} target="_blank" rel="noopener">Open in Google Maps</a>
+          <h2 id="find-head">Find us in Ghatkopar and Goregaon</h2>
         </div>
         <dl className="facts">
-          <div><dt>Address</dt><dd>Shop 1, New Happy Homes CHS, Tilak Rd, Ghatkopar East, Mumbai</dd></div>
-          <div><dt>Hours</dt><dd>12 noon to 1 am</dd></div>
+          {OUTLETS.map((o) => (
+            <div key={o.id}><dt>{o.name}</dt><dd>{o.address}<br /><a className="link" href={o.maps} target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+          ))}
+          <div><dt>Hours</dt><dd>12 noon to 1 am, both outlets</dd></div>
           <div><dt>Order and reserve</dt><dd><a href={WA} target="_blank" rel="noopener">WhatsApp {PHONE_SHOWN}</a>, or <a href={`tel:+${PHONE}`}>call</a></dd></div>
         </dl>
       </div>

@@ -6,6 +6,7 @@ import Stepper from './Stepper.jsx';
 import { byId, rupees } from '../data/menu.js';
 import { gsap, motionOK, getLenis } from '../lib/motion.js';
 import { useOrder, slotsFor, PARTS, DAYS, timeLabel, whenLabel } from '../lib/order.jsx';
+import { OUTLETS } from '../lib/site.js';
 
 // Packing the box. The sheet rises from the order bar with the box open on the
 // table, every piece in its own paper cell. "Close the box" swings the lid shut,
@@ -148,6 +149,7 @@ function Sheet() {
 
   const startOver = () => { clear(); busy.current = false; close(); };
   const when = you.slot ? whenLabel(day, you.slot) : null;
+  const shopName = (OUTLETS.find((o) => o.id === you.outlet) || OUTLETS[0]).name;
   const shown = units.slice(0, over ? cells - 1 : cells);
 
   return (
@@ -172,6 +174,7 @@ function Sheet() {
                 <span className="co__ticket-mark">soirette</span>
                 <span className="co__ticket-for">For {you.name.trim() || 'you'}</span>
                 <span className="co__ticket-when">{you.mode === 'delivery' ? 'Delivery' : 'Pickup'}, {when}</span>
+                <span className="co__ticket-when">Soirette {shopName}</span>
                 <span className="co__ticket-n num">{count} {count === 1 ? 'piece' : 'pieces'} · {rupees(total)}</span>
               </div>
             ) : (
@@ -199,6 +202,7 @@ function Sheet() {
                   <span className="ctag__hole" />
                   <span className="ctag__for">For {you.name.trim() || '…'}</span>
                   <span className="ctag__when">{when ? `${you.mode === 'delivery' ? 'Delivery' : 'Pickup'}, ${when}` : 'Pick a time'}</span>
+                  <span className="ctag__shop">{shopName}</span>
                 </span>
               </div>
             )}
@@ -238,6 +242,14 @@ function Sheet() {
                   {['pickup', 'delivery'].map((m) => (
                     <button key={m} type="button" role="radio" aria-checked={you.mode === m} onClick={() => setDetail('mode', m)}>
                       {m === 'pickup' ? 'Pick up' : 'Delivery'}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="co__outlets" role="radiogroup" aria-label="Which Soirette">
+                  {OUTLETS.map((o) => (
+                    <button key={o.id} type="button" role="radio" className="outlet" aria-checked={(you.outlet || 'ghatkopar') === o.id} onClick={() => setDetail('outlet', o.id)}>
+                      <b>{o.name}</b><small>{o.street}</small>
                     </button>
                   ))}
                 </div>
