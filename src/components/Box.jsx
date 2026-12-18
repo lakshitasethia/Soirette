@@ -11,7 +11,7 @@ import { gsap, useGSAP, ScrollTrigger, MQ } from '../lib/motion.js';
 // your box: the box itself in 3D, and the order as the café will read it
 export default function Box() {
   const ref = useRef(null);
-  const { lines, units, count, total, href, summary, clear, step } = useOrder();
+  const { lines, units, count, total, href, summary, clear, step, openCheckout } = useOrder();
 
   useGSAP(() => {
     // the order bar steps aside while the box is on screen; it would only repeat it
@@ -41,7 +41,7 @@ export default function Box() {
                 <li className="slip__total"><span /><span>In all, about</span><span className="num">{rupees(total)}</span></li>
               </ul>
               <div className="box__actions">
-                <Btn href={href}>{`Send ${count} on WhatsApp`}</Btn>
+                <Btn onClick={() => openCheckout()}>Pack my box</Btn>
                 <button className="link" type="button" onClick={clear}>Empty the box</button>
               </div>
             </div>

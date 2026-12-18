@@ -123,7 +123,7 @@ export default function Hero() {
             </div>
             <div className="alid__in" aria-hidden="true">
               <span className="alid__mark">soirette</span>
-              <span className="alid__sub">Pâtisserie · Boulangerie · Café</span>
+              <span className="alid__sub">Pâtisserie, boulangerie, café</span>
             </div>
           </div>
           <ul className="abox__tray" aria-label="Six bakes in the box">

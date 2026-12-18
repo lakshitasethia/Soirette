@@ -5,7 +5,7 @@ import { useOrder } from '../lib/order.jsx';
 
 // rises once the hero has gone by, and carries the box to WhatsApp
 export default function OrderBar() {
-  const { count, total, href, summary } = useOrder();
+  const { count, total, href, summary, openCheckout } = useOrder();
   const [up, setUp] = useState(false);
 
   useEffect(() => {
@@ -21,9 +21,9 @@ export default function OrderBar() {
       <div className="container orderbar__inner">
         <p className="orderbar__count">
           <span>{summary}{count ? <span className="num">, about {rupees(total)}</span> : null}</span>
-          <small>{count ? 'Sent as a list the café can read' : 'Add from the counter or the menu, or just say hello'}</small>
+          <small>{count ? 'Pick a time, then send it on WhatsApp' : 'Add from the counter or the menu, or just say hello'}</small>
         </p>
-        <Btn href={href}>{count ? `Send ${count} on WhatsApp` : 'Send on WhatsApp'}</Btn>
+        {count ? <Btn onClick={() => openCheckout()}>Pack my box</Btn> : <Btn href={href}>Say hello on WhatsApp</Btn>}
       </div>
     </aside>
   );

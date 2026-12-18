@@ -13,6 +13,7 @@ import Reserve from './components/Reserve.jsx';
 import Visit from './components/Visit.jsx';
 import Footer from './components/Footer.jsx';
 import OrderBar from './components/OrderBar.jsx';
+import Checkout from './components/Checkout.jsx';
 import { ScrollTrigger, startLenis, stopLenis } from './lib/motion.js';
 import { OrderProvider } from './lib/order.jsx';
 
@@ -44,6 +45,7 @@ export default function App() {
       </main>
       <Footer />
       <OrderBar />
+      <Checkout />
       <Loader />
       </GiftBoxProvider>
     </OrderProvider>
