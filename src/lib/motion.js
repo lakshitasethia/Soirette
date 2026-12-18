@@ -52,4 +52,4 @@ export function glideTo(hash) {
 // the hero waits for the opening lid (the preloader) before it plays its arrival
 let goIntro;
 export const intro = new Promise((r) => { goIntro = r; });
-export const introGo = () => goIntro();
+export const introGo = (mode) => goIntro(mode);

@@ -1,5 +1,5 @@
 /* Hallmark · shape: Photographic (kept order, new composition) · genre: editorial · theme: Loom (deal 3/3, seed immersive-one-page-french-patisserie-36d8·ad6d8ea2·2026-12-17·r0) · redesign: full, ported to React
- * hero: the box itself, open on the table in 3D, the headline printed inside its lid; it arrives closed, the lid swings open, scrolling shuts it and sends it to the masthead · nav: masthead · footer: mast · imagery: photographs, library 8 kept, the box drawn on Hairline · signature: a box all the way down: the hero's assorted box, a 3D patisserie box that fills as you order, every bake opening a box across the page; what you add flies up as its own silhouette into the masthead's box bar. The counter gives each bake a screen in its own colour. WARN F4: the paper button is the primary inverted for the indigo band, not a second recipe · loom: ecru and indigo, set in Bodoni Moda over Switzer by request
+ * hero: the box itself, open on the table in 3D, the headline printed inside its lid; it arrives closed, the lid swings open, scrolling shuts it and sends it to the masthead · nav: masthead · footer: mast · imagery: photographs, library 8 kept, the box drawn on Hairline · signature: a box all the way down: the hero's assorted box, a 3D patisserie box that fills as you order, every bake opening a box across the page; what you add flies up as its own silhouette into the masthead's box bar. The counter gives each bake a screen in its own colour. WARN F4: the paper button is the primary inverted for the indigo band, not a second recipe · loom: ecru and indigo, set in Bricolage Grotesque ExtraBold with a Fredoka wordmark over Switzer, by request (after the crumb and dough reel)
  * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V4 · weakest: S, still library photographs and no Soirette pictures; the open and close of each bake, the menu's trailing photographs and the box drawing carry the page until the café's own photographs arrive */
 /* Hallmark · waive 59 · the 25px gap is the strip of bake names under the hero, a band joined to it, not a section · the strip belongs to the hero */
@@ -7,7 +7,7 @@
 /* Hallmark · reworded "French pastry on Tilak Road." to "French pastry on Tilak Road" · unslop copy pass, headlines end without a period */
 /* Hallmark · reworded "4.7 stars on Google, across 204 reviews." to "4.7 stars on Google, across 204 reviews" · unslop copy pass, headings end without a period */
 /* Hallmark · waive 39b · button.abox__pick is a whole compartment of the box, the bake in it is the control · each cell opens its bake */
-/* Hallmark · waive 44c · the hero is stacked, not split: the text is printed inside the lid that stands behind the tray · the lid holds the words, the tray below holds the bakes */
+/* Hallmark · the hero is split: a chunky two-colour headline on the left, the open box on the right with its wordmark printed inside the lid */
 /* Motion: Loom keeps still; the owner asked in so many words for an immersive page with GSAP hovers, bakes that open and close, and scroll motion. Every move sits under prefers-reduced-motion. WARN 11 (photographs scale on hover) and WARN 23 (the indigo band, Loom's one band) are kept on purpose. The menu runs past the word budget because the owner asked for every item the café sells. */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -83,11 +83,11 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 .mast__links a:hover, .mode:hover { box-shadow: inset 0 -1px 0 var(--color-accent); }
 .mast__links a:focus-visible, .mode:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .mode { min-width: 3.5rem; justify-content: flex-start; }
-.wordmark { font: 400 2.125rem/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; }
+.wordmark { font: 700 2.125rem/1 var(--font-logo); letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; }
 
 /* ---------- the strip: names of the bakes, right to left ---------- */
 .marquee { position: relative; overflow: clip; border-block: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-lg); }
-.marquee__track { display: flex; width: max-content; align-items: baseline; gap: var(--space-xl); padding-inline-start: var(--gutter); font: 400 var(--text-strip)/1.1 var(--font-display); letter-spacing: var(--tracking-display); white-space: nowrap; }
+.marquee__track { display: flex; width: max-content; align-items: baseline; gap: var(--space-xl); padding-inline-start: var(--gutter); font: 800 var(--text-strip)/1.1 var(--font-display); letter-spacing: var(--tracking-display); white-space: nowrap; }
 .marquee .orn { color: var(--color-accent); }
 .marquee__pause {
   position: absolute; right: var(--gutter); bottom: var(--space-xs); min-height: 32px; padding: 0 var(--space-sm);
@@ -115,7 +115,7 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 /* ---------- your box ---------- */
 .box { padding-block: var(--section-gap-s); }
 .box__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--gap-columns); }
-.box__count { font: 400 var(--text-section)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+.box__count { font: 800 var(--text-section)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
 .box__help { color: var(--color-muted); }
 
 /* ---------- the indigo band ---------- */
@@ -170,7 +170,7 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 
 /* ---------- footer ---------- */
 .foot { position: relative; margin-top: var(--space-4xl); padding-block: var(--space-4xl) calc(var(--bar-h) + var(--space-xl)); overflow-x: clip; }
-.foot__mark { display: block; white-space: nowrap; font: 400 var(--text-giant)/0.86 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; overflow: clip; padding-bottom: 0.06em; }
+.foot__mark { display: block; white-space: nowrap; font: 700 var(--text-giant)/0.86 var(--font-logo); letter-spacing: -0.03em; color: var(--color-ink); text-decoration: none; overflow: clip; padding-bottom: 0.06em; }
 .foot__mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .foot__mark .char { display: inline-block; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
@@ -240,20 +240,20 @@ body { font-size: var(--text-md); transition: background-color var(--dur-long) v
 .menu__window { position: relative; height: min(calc(100svh - var(--mast-h) - var(--bar-h) - 16rem), 44rem); aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px; background: var(--color-paper-2); }
 .menu__shot { position: absolute; inset: 0; margin: 0; }
 .menu__caption { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: var(--space-md); }
-.menu__at { grid-row: 1 / 3; font: 400 var(--text-3xl)/1 var(--font-display); }
+.menu__at { grid-row: 1 / 3; font: 800 var(--text-3xl)/1 var(--font-display); }
 .menu__at small { font-size: var(--text-sm); color: var(--color-muted); }
-.menu__name { font: 400 var(--text-xl)/1.1 var(--font-display); }
+.menu__name { font: 700 var(--text-xl)/1.1 var(--font-display); }
 .menu__count { font-size: var(--text-sm); color: var(--color-muted); }
 .cat { scroll-margin-top: calc(var(--mast-h) + 5rem); }
 .cat + .cat { margin-top: var(--space-3xl); }
 .cat__head { display: flex; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--rule-ink) solid var(--color-rule-ink); }
-.cat__no { font: 400 var(--text-lg)/1 var(--font-display); color: var(--color-muted); }
+.cat__no { font: 700 var(--text-lg)/1 var(--font-display); color: var(--color-muted); }
 .cat h3 { flex: 1; font-size: var(--text-3xl); line-height: 1.05; }
 .cat__head .shape { width: 28px; height: 28px; align-self: center; color: var(--color-accent); }
 .cat ul { margin: 0; padding: 0; list-style: none; }
 .dish { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "line step" "desc step"; align-items: center; column-gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .dish__line { grid-area: line; display: flex; align-items: baseline; gap: var(--space-xs); min-width: 0; }
-.dish__name { font: 400 var(--text-lg)/1.3 var(--font-display); transition: color var(--dur-short) var(--ease-out); }
+.dish__name { font: 600 var(--text-lg)/1.3 var(--font-display); transition: color var(--dur-short) var(--ease-out); }
 .dish__dots { flex: 1; min-width: var(--space-lg); border-bottom: 2px dotted var(--color-rule); transform: translateY(-0.3em); transition: border-color var(--dur-short) var(--ease-out); }
 .dish__price { font-size: var(--text-md); font-variant-numeric: tabular-nums; }
 .dish__desc { grid-area: desc; margin-top: var(--space-2xs); max-width: 56ch; font-size: var(--text-sm); color: var(--color-muted); }
@@ -286,8 +286,17 @@ h1, h2, h3, .wordmark { font-optical-sizing: auto; }
 
 /* ---------- hero: the box itself, open on the table, the headline inside its lid ---------- */
 .hero { position: relative; }
-.hero__stage { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: calc(100svh - var(--mast-h)); padding-block: var(--space-lg) clamp(var(--space-lg), 7svh, var(--space-2xl)); perspective: 1900px; perspective-origin: 50% 0%; }
-.abox { --w: min(100%, 52rem, calc((100svh - var(--mast-h)) * 0.88)); position: relative; width: var(--w); transform-style: preserve-3d; transform: rotateX(46deg); transform-origin: 50% 60%; }
+.hero__stage {
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: center; gap: var(--space-xl);
+  height: calc(100svh - var(--mast-h)); min-height: 34rem; padding-block: var(--space-lg); perspective: 1900px; perspective-origin: 75% 0%;
+}
+.hero__head { position: relative; z-index: 2; display: grid; justify-items: start; gap: clamp(var(--space-md), 3svh, var(--space-xl)); }
+.hero__head h1 { max-width: none; font-size: clamp(3.25rem, min(5.6vw, 13svh), 8rem); line-height: 0.9; letter-spacing: -0.045em; }
+.hero__head h1 > span { display: block; white-space: nowrap; }
+.hero__tone { color: var(--color-accent); }
+.hero__row { display: grid; justify-items: start; gap: var(--space-lg); }
+.hero__row .lead { color: var(--color-muted); max-width: 30ch; }
+.abox { --w: min(100%, 48rem, calc((100svh - var(--mast-h)) * 0.76)); justify-self: center; margin-top: calc(var(--w) * 0.32); position: relative; width: var(--w); transform-style: preserve-3d; transform: rotateX(46deg); transform-origin: 50% 60%; }
 .abox__tray {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm);
   margin: 0; padding: var(--space-sm); list-style: none; background: var(--color-box); border-radius: 4px;
@@ -322,13 +331,15 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
   border: var(--space-sm) solid var(--color-box);
 }
 .alid__in { container-type: inline-size; }
-.alid__in h1 { font-size: clamp(2.5rem, 11.5cqi, 5.75rem); line-height: 0.95; max-width: 12ch; }
-.alid__in .lead { color: var(--color-muted); max-width: 36ch; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xs); }
+.alid__mark { font: 700 clamp(3rem, 17cqi, 9rem)/0.9 var(--font-logo); letter-spacing: -0.03em; color: var(--color-accent); }
+.alid__sub { font-size: var(--text-sm); letter-spacing: 0.02em; color: var(--color-muted); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); }
 
 @media (max-width: 60rem) {
   /* phones: the box lies flat and open, seen from overhead, lid above the tray */
-  .hero__stage { min-height: 0; padding-block: var(--space-lg) var(--space-2xl); perspective: none; }
+  .hero__stage { display: flex; flex-direction: column; align-items: stretch; height: auto; min-height: 0; padding-block: var(--space-xl) var(--space-2xl); perspective: none; }
+  .hero__head h1 { font-size: clamp(3rem, 14.5vw, 4.5rem); }
+  .hero__head h1 > span { white-space: normal; }
   .abox { --w: 100%; transform: none; margin-top: 0; }
   .abox__lid { position: relative; transform: none; }
   .alid__out { display: none; }
@@ -358,7 +369,7 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
   width: clamp(7.5rem, 32%, 12rem); aspect-ratio: 1; border-radius: 50%; background: var(--color-box); color: var(--color-box-ink);
   border: 1px solid var(--color-box-ink); outline: 1px solid var(--color-box-ink); outline-offset: -7px; text-align: center;
 }
-.gift__seal span { font: 400 clamp(1.25rem, 2.2vw, 2rem)/1 var(--font-display); }
+.gift__seal span { font: 700 clamp(1.25rem, 2.2vw, 2rem)/1 var(--font-logo); }
 .gift__seal small { font-size: var(--text-xs); color: var(--color-on-band-muted); }
 
 
@@ -465,12 +476,12 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
 .flav__slide[data-tone="5"] { --tone: var(--tone-5); --on: var(--tone-light); }
 .flav__slide[data-tone="6"] { --tone: var(--tone-6); }
 .flav__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; gap: var(--gap-columns); min-height: calc(100svh - var(--mast-h)); padding-block: var(--space-2xl); }
-.flav__count { display: flex; align-items: baseline; gap: var(--space-2xs); font: 400 var(--text-3xl)/1 var(--font-display); }
+.flav__count { display: flex; align-items: baseline; gap: var(--space-2xs); font: 800 var(--text-3xl)/1 var(--font-display); }
 .flav__count span + span { font-size: var(--text-lg); color: var(--color-muted); }
 .flav h3 { margin-top: var(--space-lg); font-size: clamp(3rem, 5.2vw, 6rem); line-height: 0.98; max-width: 11ch; overflow-wrap: break-word; min-width: 0; }
 .flav__line { margin-top: var(--space-lg); max-width: 32ch; font-size: var(--text-lead); color: var(--color-muted); }
 .flav__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
-.flav__price { font: 400 var(--text-2xl)/1 var(--font-display); }
+.flav__price { font: 800 var(--text-2xl)/1 var(--font-display); }
 .flav__stage { position: relative; justify-self: center; width: min(100%, calc(100svh - var(--mast-h) - var(--bar-h) - 8rem), 40rem); aspect-ratio: 1; }
 .flav__shadow { position: absolute; left: 14%; right: 14%; bottom: -6%; height: 9%; border-radius: 50%; background: color-mix(in oklab, var(--shadow-tone) 32%, transparent); filter: blur(16px); }
 .flav__plate {
@@ -491,34 +502,51 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
   .flav h3 { font-size: clamp(2.75rem, 12vw, 4.5rem); }
 }
 
-/* ---------- the opening: six bakes roll past, then fly into the hero's box ---------- */
+/* ---------- the opening: a tart drawn, sliced and eaten; you dive through the empty plate ---------- */
 html.is-loading { overflow: hidden; }
-.loader { position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); pointer-events: none; }
-.loader__bg {
-  --on: var(--tone-dark); position: absolute; inset: 0; pointer-events: auto; background: var(--tone-1); color: var(--on);
-  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+.loader {
+  --tart: min(66vmin, 36rem); --ground: var(--color-accent); --on: var(--color-accent-ink);
+  --crust: oklch(76% 0.095 72); --cream: oklch(96% 0.02 85); --berry: oklch(55% 0.17 14); --apricot: oklch(85% 0.11 78); --line: oklch(27% 0.09 267);
+  position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); pointer-events: none; color: var(--on); overflow: hidden;
 }
-.loader__bg[data-tone="2"] { background: var(--tone-2); --on: var(--tone-light); }
-.loader__bg[data-tone="3"] { background: var(--tone-3); }
-.loader__bg[data-tone="4"] { background: var(--tone-4); }
-.loader__bg[data-tone="5"] { background: var(--tone-5); --on: var(--tone-light); }
-.loader__bg[data-tone="6"] { background: var(--tone-6); }
+.loader__block { position: absolute; inset: 0; pointer-events: auto; }
+.loader__hole, .loader__tart { position: absolute; inset: 0; margin: auto; }
+.loader__hole {
+  width: calc(var(--tart) * 0.83); height: calc(var(--tart) * 0.83); border-radius: 50%;
+  box-shadow: 0 0 0 300vmax var(--ground);
+}
+.loader__tart { width: var(--tart); height: var(--tart); overflow: visible; }
+.loader__crumbs { position: absolute; inset: 0; width: 100%; height: 100%; }
+.t-plate { fill: none; stroke: var(--on); stroke-width: 0.5; opacity: 0.55; }
+.wedge__back { fill: var(--ground); }
+#tart-art .d { stroke: var(--line); stroke-width: 0.7; stroke-linejoin: round; stroke-linecap: round; }
+#tart-art .t-crust { fill: var(--crust); stroke: var(--on); stroke-width: 0.9; }
+#tart-art .t-edge { fill: color-mix(in oklab, var(--crust) 78%, var(--line)); }
+#tart-art .t-cream { fill: var(--cream); }
+#tart-art .t-berry { fill: var(--berry); }
+#tart-art .t-seed { fill: none; stroke: var(--cream); stroke-width: 0.5; stroke-dasharray: 0.06 0.08; opacity: 0.85; }
+#tart-art .t-apricot { fill: var(--apricot); }
+#tart-art .t-pipe { fill: var(--cream); }
+#tart-art .t-seal { fill: var(--ground); }
+#tart-art .t-word { fill: var(--cream); font: 700 10.5px/1 var(--font-logo); letter-spacing: -0.01em; }
+.cut { stroke: var(--line); stroke-width: 0.8; stroke-linecap: round; }
 .loader__top { position: absolute; left: 0; right: 0; top: var(--space-lg); display: flex; justify-content: space-between; align-items: baseline; }
-.loader__mark { font: 400 var(--text-2xl)/1 var(--font-display); }
+.loader__mark { font: 700 var(--text-2xl)/1 var(--font-logo); }
 .loader__place { font-size: var(--text-sm); }
 .loader__foot { position: absolute; left: 0; right: 0; bottom: var(--space-lg); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-lg); }
-.odo { display: flex; font: 400 clamp(5rem, 17vw, 15rem)/1 var(--font-display); letter-spacing: -0.02em; }
+.odo { display: flex; font: 800 clamp(5rem, 17vw, 15rem)/1 var(--font-display); letter-spacing: -0.05em; }
 .odo__win { display: block; height: 1em; overflow: hidden; }
 .odo__col { display: flex; flex-direction: column; }
 .odo__col span { display: block; height: 1em; text-align: center; }
 .odo__blank { visibility: hidden; }
 .loader__now { display: grid; justify-items: end; gap: var(--space-2xs); padding-bottom: var(--space-md); text-align: right; }
-.loader__now small { font-size: var(--text-sm); }
+.loader__now small { font-size: var(--text-sm); opacity: 0.7; }
 .loader__names { display: grid; overflow: hidden; }
-.loader__name { grid-area: 1 / 1; font: 400 var(--text-2xl)/1.15 var(--font-display); }
-.lplate { position: absolute; left: 50%; top: 46%; width: min(46vmin, 24rem); }
-.lplate .liner { width: 100%; box-shadow: 0 40px 60px -30px color-mix(in oklab, var(--shadow-tone) 60%, transparent); }
-@media (max-width: 40rem) { .loader__name { font-size: var(--text-lg); } .loader__place { display: none; } }
+.loader__name { grid-area: 1 / 1; font: 700 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; }
+@media (max-width: 40rem) {
+  .loader { --tart: min(86vw, 26rem); }
+  .loader__name { font-size: 1.0625rem; white-space: nowrap; } .loader__place { display: none; }
+}
 
 /* ---------- your box, in 3D, on the indigo ---------- */
 .box.band-ink { padding-block: var(--section-gap-s); overflow: clip; }
