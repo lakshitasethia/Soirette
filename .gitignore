@@ -4,3 +4,4 @@ dist
 *.local
 .hallmark
 .vercel
+.env*

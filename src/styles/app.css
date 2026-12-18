@@ -523,7 +523,7 @@ html.js .abox__pick:hover .abox__tag, html.js .abox__pick:focus-visible .abox__t
 /* ---------- the opening: a tart drawn, sliced and eaten; you dive through the empty plate ---------- */
 html.is-loading { overflow: hidden; }
 .loader {
-  --tart: min(66vmin, 36rem); --ground: var(--color-accent); --on: var(--color-accent-ink);
+  --tart: min(66vmin, 36rem); --ground: oklch(34% 0.115 267); --on: oklch(95.5% 0.014 85);
   --crust: oklch(76% 0.095 72); --cream: oklch(96% 0.02 85); --berry: oklch(55% 0.17 14); --apricot: oklch(85% 0.11 78); --line: oklch(27% 0.09 267);
   position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); pointer-events: none; color: var(--on); overflow: hidden;
 }
@@ -749,3 +749,10 @@ html.at-box .orderbar.is-up { transform: translateY(105%); }
   .co__sum { grid-column: 2; text-align: left; color: var(--color-muted); font-size: var(--text-sm); margin-top: -0.5rem; }
   .co__fields { grid-template-columns: 1fr; }
 }
+/* the box, its tag and the ticket are printed things: the same indigo and paper in dark mode too */
+.cbox, .co__ticket {
+  --color-accent: oklch(34% 0.115 267); --color-accent-ink: oklch(95.5% 0.014 85);
+  --color-paper: oklch(95.5% 0.014 85); --color-paper-2: oklch(92% 0.022 84); --color-paper-3: oklch(85% 0.032 80);
+  --color-ink: oklch(21% 0.012 60); --color-ink-2: oklch(31% 0.012 60); --color-muted: oklch(46% 0.014 62);
+}
+.ctag, .co__ticket { color: oklch(21% 0.012 60); }
