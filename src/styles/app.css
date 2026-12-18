@@ -296,6 +296,24 @@ h1, h2, h3, .wordmark { font-optical-sizing: auto; }
 .hero__tone { color: var(--color-accent); }
 .hero__row { display: grid; justify-items: start; gap: var(--space-lg); }
 .hero__row .lead { color: var(--color-muted); max-width: 30ch; }
+/* the curtain: a static indigo band on phones; on a desk it rises behind the flying box */
+.hero__curtain {
+  display: grid; align-content: center; gap: var(--space-md); padding: var(--space-3xl) var(--gutter);
+  background: var(--color-accent); color: var(--color-accent-ink);
+}
+.hero__eyebrow { margin: 0; font-size: var(--text-lg); opacity: 0.8; }
+.hero__big { margin: 0; font: 800 clamp(3.5rem, min(11vw, 22svh), 13rem)/0.88 var(--font-display); letter-spacing: -0.05em; }
+.hero__big > span { display: block; }
+.hero__late { color: oklch(88% 0.075 88); }
+.hero--staged .hero__stage { position: relative; }
+.hero:not(.hero--staged) .hero__stage { height: auto; min-height: calc(100svh - var(--mast-h)); }
+.hero:not(.hero--staged) .hero__curtain { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -1); }
+.hero--staged .hero__curtain {
+  position: absolute; z-index: 1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); will-change: transform;
+}
+.hero--staged .hero__eyebrow { opacity: 0; transform: translateY(12px); }
+.hero--staged .abox { z-index: 2; }
 .abox { --w: min(100%, 48rem, calc((100svh - var(--mast-h)) * 0.76)); justify-self: center; margin-top: calc(var(--w) * 0.32); position: relative; width: var(--w); transform-style: preserve-3d; transform: rotateX(46deg); transform-origin: 50% 60%; }
 .abox__tray {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm);

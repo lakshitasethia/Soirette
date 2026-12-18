@@ -73,17 +73,30 @@ export default function Hero() {
           return { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), s: a.width / b.width };
         };
         let aim = toBar();
+        // scrolling never leaves the screen empty: the headline slides off left as the lid
+        // shuts, the box flies to the box bar, and an indigo curtain with a curved top
+        // rises behind it carrying the opening hours, which grow toward you
+        root.classList.add('hero--staged');
+        const curtain = q('.hero__curtain')[0];
+        gsap.set(curtain, { yPercent: 100, borderTopLeftRadius: '50% 26vh', borderTopRightRadius: '50% 26vh' });
+        gsap.set(q('.hero__big > span'), { yPercent: 60, opacity: 0, scale: 0.82, transformOrigin: '0% 100%' });
         gsap.timeline({
           scrollTrigger: {
-            trigger: q('.hero__stage')[0], start: () => `top ${mastH()}`, end: '+=120%', pin: true, scrub: 1,
+            trigger: q('.hero__stage')[0], start: () => `top ${mastH()}`, end: '+=150%', pin: true, scrub: 1,
             invalidateOnRefresh: true, onRefresh: () => { aim = toBar(); },
           },
         })
-          .to(lid, { rotationX: 0, ease: 'power2.inOut', duration: 0.45 }, 0)
-          .to(q('.hero__head'), { yPercent: -18, opacity: 0, ease: 'power1.in', duration: 0.4 }, 0.1)
-          .to(abox, { x: () => aim.x, y: () => aim.y, scale: () => aim.s, ease: 'power2.in', duration: 0.45 }, 0.5)
-          .to(abox, { opacity: 0, ease: 'none', duration: 0.08 }, 0.9)
-          .fromTo('.boxbar__slots', { scale: 1 }, { scale: 1.25, ease: 'power2.out', duration: 0.05, yoyo: true, repeat: 1 }, 0.9);
+          .to(lid, { rotationX: 0, ease: 'power2.inOut', duration: 0.3 }, 0)
+          .to(q('.hero__head h1'), { xPercent: -45, opacity: 0, ease: 'power2.in', duration: 0.3 }, 0.02)
+          .to(q('.hero__row'), { xPercent: -30, opacity: 0, ease: 'power2.in', duration: 0.26 }, 0.06)
+          .to(abox, { x: () => aim.x, y: () => aim.y, scale: () => aim.s, ease: 'power2.in', duration: 0.32 }, 0.24)
+          .to(abox, { opacity: 0, ease: 'none', duration: 0.05 }, 0.52)
+          .fromTo('.boxbar__slots', { scale: 1 }, { scale: 1.25, ease: 'power2.out', duration: 0.04, yoyo: true, repeat: 1 }, 0.54)
+          .to(curtain, { yPercent: 0, borderTopLeftRadius: '50% 0vh', borderTopRightRadius: '50% 0vh', ease: 'power2.out', duration: 0.4 }, 0.16)
+          .to(q('.hero__eyebrow'), { opacity: 1, y: 0, duration: 0.15 }, 0.45)
+          .to(q('.hero__big > span'), { yPercent: 0, opacity: 1, scale: 1, ease: 'power3.out', duration: 0.3, stagger: 0.06 }, 0.42)
+          .to(q('.hero__big'), { scale: 1.06, ease: 'none', duration: 0.28 }, 0.72);
+        offTilt = ((off) => () => { off(); root.classList.remove('hero--staged'); })(offTilt);
       }
       return () => { live = false; offTilt(); split.revert(); };
     });
@@ -131,6 +144,10 @@ export default function Hero() {
           <span className="abox__wall abox__wall--front" aria-hidden="true" />
           <span className="abox__wall abox__wall--left" aria-hidden="true" />
           <span className="abox__wall abox__wall--right" aria-hidden="true" />
+        </div>
+        <div className="hero__curtain">
+          <p className="hero__eyebrow">Tilak Road, Ghatkopar East · every day</p>
+          <p className="hero__big"><span>Open noon</span> <span className="hero__late">till 1 am.</span></p>
         </div>
       </div>
     </section>
